@@ -567,7 +567,7 @@ end
 -- TODO: support argument
 M.grep = function()
    local backend = ut.choose_backend(config.search.backend)
-   local engine = require("feed.ui." .. backend)
+   local engine = require("feed.pickers." .. backend)
    engine.feed_grep()
 end
 

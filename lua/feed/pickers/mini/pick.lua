@@ -67,7 +67,10 @@ local function feed_grep()
          show = function(buf_id, items_arr, _)
             for i, line in ipairs(items_arr) do
                local id = line:sub(1, 64)
-               api.nvim_buf_set_lines(buf_id, i - 1, i, false, { ui.headline(id) })
+               -- Use only headline()'s first return value; it also returns a
+               -- `coords` array that must not leak into the line list.
+               local headline = ui.headline(id)
+               api.nvim_buf_set_lines(buf_id, i - 1, i, false, { headline })
             end
          end,
       },
